@@ -11,20 +11,24 @@ option = st.selectbox("Select dta to view:",
                       ("temperature","sky"))
 st.subheader(f"{option} for the next {days} days in {place}")
 
-if place:
-    filtered_data = get_data(place, days)
+try:
+    if place:
+        filtered_data = get_data(place, days)
 
-    if option == "temperature":
-        temperature = [dic["main"]["temp"] for dic in filtered_data]
-        dates = [dic["dt_txt"] for dic in filtered_data]
-        figure = px.line(x=dates, y=temperature, labels={"x": "Date", "y": "Temperatrues (C)"})
-        st.plotly_chart(figure)
+        if option == "temperature":
+            temperature = [dic["main"]["temp"] for dic in filtered_data]
+            temperature = [temp / 10 for temp in temperature]
+            dates = [dic["dt_txt"] for dic in filtered_data]
+            figure = px.line(x=dates, y=temperature, labels={"x": "Date", "y": "Temperatrues (C)"})
+            st.plotly_chart(figure)
 
-    if option == "sky":
-        images = {"Clear": "images/clear.png", "Clouds": "images/cloud.png",
-                  "Rain": "images/rain.png", "Snow": "images/snow.png"}
-        sky_conditions = [dic["weather"][0]["main"] for dic in filtered_data]
-        images_path = [images[condition] for condition in sky_conditions]
-        print(images_path)
-        st.image(images_path, width=170)
+        if option == "sky":
+            images = {"Clear": "images/clear.png", "Clouds": "images/cloud.png",
+                      "Rain": "images/rain.png", "Snow": "images/snow.png"}
+            sky_conditions = [dic["weather"][0]["main"] for dic in filtered_data]
+            images_path = [images[condition] for condition in sky_conditions]
+            print(images_path)
+            st.image(images_path, width=170)
 
+except KeyError:
+    "this place doesn't exist"
