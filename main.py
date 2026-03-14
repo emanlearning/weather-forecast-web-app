@@ -1,5 +1,6 @@
 import streamlit as st
 import plotly.express as px
+from backend import get_data
 
 
 st.title("Weather Forecast For The Next Days")
@@ -10,11 +11,8 @@ option = st.selectbox("Select dta to view:",
                       ("temperature","sky"))
 st.subheader(f"{option} for the next {days} days in {place}")
 
-def get_data(days):
-    dates = ["2022-2-12", "2022-2-13", "2022-2-14"]
-    temperatures = [10, 16, 12]
-    temperatures = [days * i for i in temperatures]
-    return dates, temperatures
+
+data = get_data(place, days, option)
 
 d, s = get_data(days)
 
