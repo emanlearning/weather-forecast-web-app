@@ -1,6 +1,8 @@
 import requests
 
-API_KEY = "94df516bebf7a13a7729699126c294e4"
+
+# API Key of weather forecastapi
+API_KEY = "xxxxxxxxxxxxxxxxxxxxxxxxxx"
 
 def get_data(place, forecasted_days=None, kind=None):
     URL = f"https://api.openweathermap.org/data/2.5/forecast?q={place}&appid={API_KEY}"
