@@ -8,6 +8,7 @@ A simple interactive web application built with **Streamlit** and **Plotly** tha
 - **Forecast Duration:** Choose between 1 to 5 forecast days using an interactive slider.
 - **Temperature Chart:** View temperature trends (°C) over time on an interactive Plotly line chart.
 - **Sky Conditions:** View visual weather icons (`Clear`, `Clouds`, `Rain`, `Snow`) for each forecasted interval.
+- **API Key:** Take API Key and give you the data.
 
 ## Project Structure
 
@@ -25,6 +26,7 @@ A simple interactive web application built with **Streamlit** and **Plotly** tha
 - Streamlit
 - Plotly
 - Requests
+- API Key from weather-api
 
 ### Installation & Running
 
@@ -37,11 +39,13 @@ A simple interactive web application built with **Streamlit** and **Plotly** tha
 
        pip install streamlit plotly requests
 
-3. Run the Streamlit app:
+3. Get a API Key from weather API and put it in the backend.py.
+
+5. Run the Streamlit app:
 
        streamlit run main.py
 
-4. Open the local URL shown in your terminal (typically `http://localhost:8501`).
+6. Open the local URL shown in your terminal (typically `http://localhost:8501`).
 
 ## Usage
 
